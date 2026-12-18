@@ -28,6 +28,7 @@ $$('.reveal').forEach(el=>observer.observe(el));
 document.addEventListener('visibilitychange',()=>root.classList.toggle('paused',document.hidden));
 let bellTimer;
 $('#little-bell').addEventListener('click',()=>{const b=$('#little-bell');clearTimeout(bellTimer);b.classList.remove('rung');void b.offsetWidth;b.classList.add('rung');$('#bell-answer').textContent='There you are. Welcome.';bellTimer=setTimeout(()=>b.classList.remove('rung'),1300)});
+$('#guest-symbol')?.addEventListener('click',()=>{const b=$('#guest-symbol'),panel=$('#guest-reveal'),open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));panel.hidden=!open});
 $('#bird-note').addEventListener('click',()=>{const b=$('#bird-note'),open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));$('#bird-message').hidden=!open});
 $('#place-card').addEventListener('click',()=>{const b=$('#place-card'),open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));$('#seat-message').textContent=open?'We saved you the seat beside the best stories.':'Tap the little place card.'});
 const blessings={kindness:'May you keep choosing kindness, especially on the ordinary days.',laughter:'May your home be full of laughter, and room for one more.',faith:'May faith steady your hearts through every changing season.'};
